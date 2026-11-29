@@ -6162,6 +6162,22 @@ button,input,select,textarea{font-size:max(16px,1em);}
 }
 </style>
 
+<style id="rotastic-equal-mobile-nav">
+@media(max-width:767px){
+nav.mobile-nav-bar{justify-content:space-evenly!important;gap:0!important;padding-left:6px!important;padding-right:6px!important}
+nav.mobile-nav-bar>button{flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;padding:0 1px!important;align-items:center!important;text-align:center!important;justify-content:center!important}
+nav.mobile-nav-bar>button>span{font-family:inherit!important;font-size:9px!important;font-weight:500!important;letter-spacing:-.25px!important;line-height:1.25!important;white-space:nowrap!important;text-align:center!important}
+nav.mobile-nav-bar>button>i{font-size:16px!important;margin-bottom:2px!important}
+nav.mobile-nav-bar>button[data-rotastic-tab="schedule"]>span{font-weight:600!important}
+}
+@media(max-width:390px){nav.mobile-nav-bar>button>span{font-size:8px!important;letter-spacing:-.35px!important}}
+</style>
+<style id="rotastic-rota-header-gap-tightening">
+@media(max-width:767px){
+#tabSchedule .live-rota-meta-row{margin-top:0!important;margin-bottom:-4px!important;transform:translateY(0px)}
+#tabSchedule #rotasticLiveMini,#tabSchedule .live-drive-slot,#tabSchedule #weatherBadge{margin-top:0!important;margin-bottom:0!important}
+}
+</style>
 </head>
 <body class="antialiased">
 <div class="fixed inset-0 z-[10050] hidden items-center justify-center bg-slate-950/96 px-4 py-6" id="rotasticRegistrationGate">
@@ -6248,9 +6264,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <button class="px-3.5 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition" data-rotastic-tab="feedback" id="deskTabBtnFeedback" onclick="switchTab('feedback')" type="button">
 <i class="fa-regular fa-comment-dots mr-1.5 text-cyan-400"></i>Shift Feedback
       </button>
-<button class="admin-tab px-3.5 py-1.5 text-xs font-bold rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20 transition" id="deskTabBtnAnnouncements" onclick="switchTab('announcements')" style="display:none;" type="button">
-<i class="fa-solid fa-bullhorn mr-1.5 text-amber-400"></i>Announcements
-      </button>
+
 <button class="admin-tab px-3.5 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-white transition" id="deskTabBtnMetrics" onclick="switchTab('metrics')" style="display:none;" type="button">
 <i class="fa-solid fa-chart-pie mr-1.5 text-slate-400"></i>Metrics
       </button>
@@ -6317,7 +6331,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
   });
 })();
 </script>
-<main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-4">
+<main class="flex-1 max-w-6xl w-full mx-auto p-4 pt-1 sm:p-6 sm:pt-2 lg:p-8 lg:pt-3 space-y-4">
 <div class="hidden p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/40 text-xs flex items-center justify-between shadow-xl" id="userApprovalToast">
 <div class="flex items-center space-x-3">
 <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center flex-shrink-0 text-base">✅</div>
@@ -6372,7 +6386,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <span>Save &amp; Set Profile</span>
 </button>
 </div>
-<div class="flex items-center justify-between flex-wrap gap-1.5 -mt-3 px-1">
+<div class="flex items-center justify-between flex-wrap gap-1.5 -mt-4 px-1">
 <div class="w-full space-y-1.5">
 <div class="live-rota-meta-row w-full">
 <div class="rotastic-live-mini" id="rotasticLiveMini">
@@ -6533,26 +6547,13 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <i class="fa-solid fa-kit-medical mr-1.5"></i>Report Sick Leave
           </button>
 </div>
+<p class="text-[9px] leading-relaxed text-slate-500 text-center mt-2 px-1" id="leaveErpReminder"><i class="fa-solid fa-circle-info mr-1 text-slate-600"></i>Requests submitted through ROTASTIC do not replace the official ERP application. Please make sure you also apply through ERP.</p>
 <div class="text-[10px] text-slate-500 text-center">
           Approved leave is shared; sick leave stays private.
         </div>
 </div>
 <div class="pt-2">
-<div class="mb-3" id="plannerWeekHeading">
-<div class="flex flex-wrap items-center justify-center gap-2">
-<button aria-label="Previous week" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300" onclick="changePlannerWeek(-1)" type="button">
-<i class="fa-solid fa-chevron-left text-[10px]"></i>
-</button>
-<div class="min-w-[220px]">
-<div class="text-[8px] uppercase tracking-[.14em] text-slate-500 font-black text-center mb-1">Week commencing</div>
-<select class="w-full bg-slate-900 text-white text-xs px-3 py-2 rounded-lg border border-slate-700 outline-none font-bold text-center" id="plannerWeekSelect" onchange="renderWeeklyLeavePlanner()">
-</select>
-</div>
-<button aria-label="Next week" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300" onclick="changePlannerWeek(1)" type="button">
-<i class="fa-solid fa-chevron-right text-[10px]"></i>
-</button>
-</div>
-</div>
+
 <div class="flex items-center justify-between gap-3 mb-2">
 <div>
 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Leave availability for selected week</div>
@@ -6563,7 +6564,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>People away</span>
 </div>
 </div>
-<div class="grid grid-cols-2 gap-2 mb-3" id="plannerGroupWeekSummary">
+<div class="hidden" id="plannerGroupWeekSummary" aria-hidden="true">
 <div class="rounded-xl border border-violet-500/20 bg-violet-500/5 px-3 py-2 text-center">
 <div class="text-[9px] uppercase tracking-wider font-black text-violet-300">Group 1 away this week</div>
 <div class="text-lg font-black text-white mt-0.5" id="plannerGroup1WeekAway">0</div>
@@ -6575,7 +6576,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <div class="text-[8px] text-slate-500 mt-0.5" id="plannerGroup2WeekMeta">0 doctor-days</div>
 </div>
 </div>
-<div class="leave-date-grid" id="weeklyLeaveCalendar"></div>
+<div class="leave-date-grid hidden" id="weeklyLeaveCalendar" aria-hidden="true"></div>
 </div>
 <div class="mt-5 pt-4 border-t border-slate-800">
 <div class="flex items-center justify-between gap-3 mb-3">
@@ -6761,27 +6762,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <div class="space-y-2" id="tempAdminCodeList"></div>
 </div>
 </div>
-<div class="hidden clean-card rounded-2xl p-5 max-w-xl mx-auto border-emerald-500/25" id="adminAccessGrantCard">
-<div class="flex items-start justify-between gap-3">
-<div>
-<h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider flex items-center">
-<i class="fa-solid fa-user-shield mr-2"></i>Delegated Admin View
-          </h3>
-<p class="text-[11px] text-slate-400 mt-1">Generate physician-specific Admin View access. The physician must enter the issued code to unlock Admin View.</p>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-<select class="bg-slate-900 text-white text-xs px-3 py-2.5 rounded-xl border border-slate-700 outline-none" id="adminGrantDoctorSelect"><option value="">Select physician</option></select>
-<select class="bg-slate-900 text-white text-xs px-3 py-2.5 rounded-xl border border-slate-700 outline-none" id="adminGrantDurationSelect">
-<option value="1d">1 day</option><option value="1w">1 week</option><option value="1m">1 month</option><option value="indefinite">Indefinite</option>
-</select>
-</div>
-<div class="flex gap-2 mt-3">
-<button class="flex-1 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 text-xs font-black" onclick="grantSelectedAdminAccess()" type="button">Grant</button>
-<button class="flex-1 px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs font-black" onclick="revokeSelectedAdminAccess()" type="button">Revoke</button>
-</div>
-<div class="mt-4 space-y-2" id="adminGrantList"></div>
-</div>
+
 </div>
 <!-- GENERATOR -->
 <div class="hidden space-y-5" id="tabGenerator">
@@ -6814,6 +6795,16 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
 <label class="block text-[10px] font-semibold text-indigo-400 uppercase mb-1">Assign PM Shift Lead</label>
 <select class="w-full bg-slate-900 text-white font-medium text-xs outline-none" id="assignShiftLeadPM" onchange="onAdminAssignShiftLead('PM')"></select>
+</div>
+<div id="rotasticWeeklyClinicControls" class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+<div class="text-[10px] uppercase tracking-wider font-bold text-slate-300 mb-2">Clinics running this week</div>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 text-xs text-slate-300"><input id="weeklyClinicANC" type="checkbox" checked class="accent-teal-500"><span>ANC</span></label>
+<label class="flex items-center gap-2 text-xs text-slate-300"><input id="weeklyClinicWBC" type="checkbox" checked class="accent-teal-500"><span>Well Baby Clinic</span></label>
+<label class="flex items-center gap-2 text-xs text-slate-300"><input id="weeklyClinicIUD" type="checkbox" checked class="accent-teal-500"><span>IUD / IUCD</span></label>
+<label class="flex items-center gap-2 text-xs text-slate-300"><input id="weeklyClinicNCD" type="checkbox" checked class="accent-teal-500"><span>NCD</span></label>
+<label class="flex items-center gap-2 text-xs text-slate-300"><input id="weeklyClinicSmoking" type="checkbox" checked class="accent-teal-500"><span>Smoking Cessation</span></label>
+</div>
 </div>
 <div class="flex items-end">
 <button class="w-full px-3.5 py-2.5 bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs rounded-xl transition" onclick="generateDutyScheduleFromPlanner()" type="button">
@@ -7377,10 +7368,7 @@ button,input,select,textarea{font-size:max(16px,1em);}
 <i class="fa-regular fa-comment-dots text-base mb-0.5 text-cyan-400"></i>
 <span class="text-[10px] font-medium">Feedback</span>
 </button>
-<button class="admin-tab flex flex-col items-center text-amber-300 transition" onclick="switchTab('announcements')" style="display:none;" type="button">
-<i class="fa-solid fa-bullhorn text-base mb-0.5 text-amber-400"></i>
-<span class="text-[10px] font-bold">New</span>
-</button>
+
 <button class="admin-tab flex flex-col items-center text-slate-400 transition" onclick="switchTab('metrics')" style="display:none;" type="button">
 <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
 <span class="text-[10px] font-medium">Metrics</span>
@@ -15027,9 +15015,17 @@ function getGroupForPeriod(dayIndex, period, selectedWedAM) {
 }
 function blankRooms(){ return {9:'-',10:'-',12:'-',13:'-',14:'-',39:'-',21:'-',22:'-',24:'-',25:'-',26:'-',27:'-'}; }
 function makeBlankShift(){ return {med:'',fed:'',ped:'',timed1Doc:'',timed2Doc:'',rooms:blankRooms(),noRoomDocs:[],smokingDoc:'',iucdDoc:'',sdiDoc:''}; }
-function assignIfFreeRoom(shift, room, doc, suffix){ if(!doc) return false; if(!shift.rooms) shift.rooms=blankRooms(); const v=shift.rooms[room]; if(v && v!=='-' && v!=='No Clinic') return false; shift.rooms[room]=doc+(suffix||''); return true; }
-function findFemale(list){ return list.filter(function(n){return DOCTOR_GENDER[n]==='female';}); }
-function findMale(list){ return list.filter(function(n){return DOCTOR_GENDER[n]==='male' || !DOCTOR_GENDER[n];}); }
+function assignIfFreeRoom(shift, room, doc, suffix){ if(!doc) return false; const roomNo=Number(room); if(Number.isFinite(roomNo) && roomNo>=9 && roomNo<=20 && rotasticIsFemalePhysician(doc)) return false; if(!shift.rooms) shift.rooms=blankRooms(); const v=shift.rooms[room]; if(v && v!=='-' && v!=='No Clinic') return false; shift.rooms[room]=doc+(suffix||''); return true; }
+const ROTASTIC_GROUP_2 = new Set(['Dr Husam S','Dr Maher A.','Dr Zaid SE.','Dr Selman E.','Dr Syed I.','Dr Abdulrashid S.','Dr Oula T.','Dr Tayseer A.','Dr Saba T.','Dr Bilal C.','Dr Laith A.','Dr Gani M.'].map(canonicalRotaName));
+function rotasticAuthoritativeGroup(name) { return ROTASTIC_GROUP_2.has(canonicalRotaName(name)) ? 2 : 1; }
+function rotasticIsFemalePhysician(name) {
+  const canonical = canonicalRotaName(name);
+  if (DOCTOR_GENDER[canonical] === 'female') return true;
+  const first = String(canonical || name || '').replace(/^Dr\.?\s+/i,'').trim().split(/\s+/)[0].toLowerCase();
+  return ['rida','taysir','tayseer','ola','oula','saba','fazila','laila','layla','leila','maya','saima','fahima'].includes(first);
+}
+function findFemale(list){ return list.filter(function(n){return rotasticIsFemalePhysician(n);}); }
+function findMale(list){ return list.filter(function(n){return !rotasticIsFemalePhysician(n);}); }
 
 const ROTASTIC_MALE_SIDE_ROOMS = [9,10,12,13,14];
 const ROTASTIC_FEMALE_SIDE_ROOMS = [21,22,24,25,26,27];
@@ -15042,7 +15038,7 @@ function getDoctorSidePreference(doctorName, dayIndex, weekIdx) {
   //   • Male physicians rotate across male/female sides.
   //   • Dr M. Moursi and Dr Husam S. always remain on the male side.
   if (doctor === 'Dr Mohamed M.' || doctor === 'Dr Husam S') return 'male';
-  if (DOCTOR_GENDER[doctor] === 'female') return 'female';
+  if (rotasticIsFemalePhysician(doctor)) return 'female';
 
   const idx = Math.max(0, DOCTORS.findIndex(function(d){ return d.name === doctor; }));
   return ((idx + Number(dayIndex || 0) + Number(weekIdx || 0)) % 2 === 0)
@@ -15056,7 +15052,7 @@ function getSideRoomOrder(doctorName, dayIndex, weekIdx, preferredPattern) {
   const preferred = Array.isArray(preferredPattern) ? preferredPattern : [];
 
   // Female physicians must never spill onto the male side.
-  if (DOCTOR_GENDER[doctor] === 'female') {
+  if (rotasticIsFemalePhysician(doctor)) {
     const orderedFemale = [];
     preferred.forEach(function(room){
       if (ROTASTIC_FEMALE_SIDE_ROOMS.includes(Number(room)) && !orderedFemale.includes(Number(room))) orderedFemale.push(Number(room));
@@ -15189,11 +15185,19 @@ function getWeeklySpecialClinicPlan(isoDate) {
   return {weekIndex:idx, iucdPeriod:iucdPeriod, sdiPeriod:sdiPeriod, smokingDoctor:smokingDoctor};
 }
 
+function rotasticWeeklyClinicEnabled(id) {
+  const map = {anc:'weeklyClinicANC', wbc:'weeklyClinicWBC', iud:'weeklyClinicIUD', ncd:'weeklyClinicNCD', smoking:'weeklyClinicSmoking'};
+  const el = document.getElementById(map[id]);
+  return !el || !!el.checked;
+}
+
 function rotasticAssignMondaySpecialClinics(day, period, available, shift, used) {
   if (!day || day.day !== 'Monday') return;
   const plan = getWeeklySpecialClinicPlan(day.isoDate);
 
-  if (period === plan.iucdPeriod && available.indexOf('Dr Oula T.') !== -1 && !doctorIsOnLeaveForDay('Dr Oula T.', day)) {
+  if (!rotasticWeeklyClinicEnabled('iud') && period === plan.iucdPeriod) shift.iucdDoc = 'No Clinic';
+
+  if (rotasticWeeklyClinicEnabled('iud') && period === plan.iucdPeriod && available.indexOf('Dr Oula T.') !== -1 && !doctorIsOnLeaveForDay('Dr Oula T.', day)) {
     shift.iucdDoc = 'Dr Oula T.';
     assignIfFreeRoom(shift, 21, 'Dr Oula T.', ' (IUCD)');
     used.add('Dr Oula T.');
@@ -15224,6 +15228,7 @@ function rotasticAssignMondaySpecialClinics(day, period, available, shift, used)
 function rotasticAssignTuesdaySmoking(day, period, available, shift, used) {
   if (!day || day.day !== 'Tuesday') return;
   const plan = getWeeklySpecialClinicPlan(day.isoDate);
+  if (!rotasticWeeklyClinicEnabled('smoking')) { shift.smokingDoc = 'No Clinic'; return; }
   const alternate = plan.smokingDoctor === 'Dr Enan M.' ? 'Dr Selman E.' : 'Dr Enan M.';
   let smoker = '';
 
@@ -15233,7 +15238,7 @@ function rotasticAssignTuesdaySmoking(day, period, available, shift, used) {
     smoker = alternate;
   }
 
-  if (!smoker) return;
+  if (!smoker) { shift.smokingDoc = 'No Clinic'; return; }
   shift.smokingDoc = smoker;
   assignIfFreeRoom(shift, 9, smoker, ' (Smoking Cessation)');
   used.add(smoker);
@@ -15286,7 +15291,7 @@ function pickANCDoctor(day, available, used, seed) {
   // Group membership, leave and explicit ANC exemptions are respected.
   let rotation = available.filter(function(name) {
     return (
-      DOCTOR_GENDER[name] === 'female' &&
+      rotasticIsFemalePhysician(name) &&
       canonicalRotaName(name) !== canonicalRotaName('Dr Saba T.') &&
       !dutyExempt(name, 'anc', day)
     );
@@ -15368,8 +15373,8 @@ function rotasticValidateGeneratedRotaRules(schedule) {
       const coverageRules = getAutoRotaRules();
       const coverageGroupNo = getGroupForPeriod(dayIndex, periodKey === 'am' ? 'AM' : 'PM', getWednesdayAMOBGroupValue() || 'Group 1');
       const coverageAvailable = uniqueAvailable(coverageGroupNo === 1 ? coverageRules.group1 : coverageRules.group2, day);
-      const eligiblePriorityFemale = coverageAvailable.some(function(n){ return n !== 'Dr Abdulgafoor K.' && DOCTOR_GENDER[canonicalRotaName(n)] === 'female'; });
-      const eligiblePriorityMale = coverageAvailable.some(function(n){ return n !== 'Dr Abdulgafoor K.' && DOCTOR_GENDER[canonicalRotaName(n)] !== 'female'; });
+      const eligiblePriorityFemale = coverageAvailable.some(function(n){ return n !== 'Dr Abdulgafoor K.' && rotasticIsFemalePhysician(n); });
+      const eligiblePriorityMale = coverageAvailable.some(function(n){ return n !== 'Dr Abdulgafoor K.' && !rotasticIsFemalePhysician(n); });
       if (eligiblePriorityFemale && !/\sP\s*$/i.test(String((shift.rooms || {})[27] || ''))) {
         issues.push(day.day + ' ' + periodKey.toUpperCase() + ': female Priority Room 27 is unassigned');
       }
@@ -15477,7 +15482,7 @@ function rotasticEnsurePriorityRooms(shift, available) {
     const key = String(roomNo);
     const currentRaw = String(shift.rooms[key] || '-');
     const currentDoctor = doctorInRoom(currentRaw);
-    const currentFits = currentDoctor && (gender === 'female' ? DOCTOR_GENDER[currentDoctor] === 'female' : DOCTOR_GENDER[currentDoctor] !== 'female');
+    const currentFits = currentDoctor && (gender === 'female' ? rotasticIsFemalePhysician(currentDoctor) : !rotasticIsFemalePhysician(currentDoctor));
     if (currentFits) {
       shift.rooms[key] = currentRaw.replace(/\sP\s*$/i,'').trim() + ' P';
       return true;
@@ -15485,7 +15490,7 @@ function rotasticEnsurePriorityRooms(shift, available) {
 
     const candidate = roster.find(function(name){
       if (name === 'Dr Abdulgafoor K.') return false;
-      const fits = gender === 'female' ? DOCTOR_GENDER[name] === 'female' : DOCTOR_GENDER[name] !== 'female';
+      const fits = gender === 'female' ? rotasticIsFemalePhysician(name) : !rotasticIsFemalePhysician(name);
       return fits && !!findDoctorRoom(name);
     });
     if (!candidate) return false;
@@ -15528,34 +15533,35 @@ function applyAutomaticRotaPopulation() {
       // Emergency roles first among duty-eligible doctors, but they do not consume their room allocation later.
       const emergencyUsed=new Set();
       shift.med=chooseRotating(male,seed,emergencyUsed,function(n){return !dutyExempt(n,'emergency',day);}) || 'To be determined';
-      shift.fed=chooseRotating(female,seed+1,emergencyUsed,function(n){return !dutyExempt(n,'emergency',day);}) || chooseRotating(available,seed+1,emergencyUsed,function(n){return !dutyExempt(n,'emergency',day);}) || 'To be determined';
+      shift.fed=chooseRotating(female,seed+1,emergencyUsed,function(n){return !dutyExempt(n,'emergency',day);}) || 'To be determined';
       shift.ped=chooseRotating(available,seed+2,emergencyUsed,function(n){return n!=='Dr Abdulgafoor K.' && !dutyExempt(n,'emergency',day);}) || 'To be determined';
 
       const clinic=getClinicPattern(day.day,period);
-      if(clinic.wbc){
+      if(clinic.wbc && rotasticWeeklyClinicEnabled('wbc')){
         if(day.day==='Tuesday' && period==='AM' && !doctorIsOnLeaveForDay('Dr Mohamed M.', day)) { shift.wbcDoc='Dr Mohamed M.'; }
         else {
           // Signed rota pattern: WBC is normally covered by a male physician.
           // Prefer eligible males first; only fall back to another eligible doctor if no male is available.
           const wbcCandidates=available.filter(function(n){return n!=='Dr Abdulgafoor K.' && n!=='Dr Shadi T' && n!=='Dr Husam S' && !dutyExempt(n,'wellBaby',day);});
           const wbcMaleCandidates=wbcCandidates.filter(function(n){return DOCTOR_GENDER[canonicalRotaName(n)]!=='female';});
-          shift.wbcDoc=chooseRotating(wbcMaleCandidates,seed+3,used) || chooseRotating(wbcCandidates,seed+3,used) || 'No Clinic';
+          shift.wbcDoc=chooseRotating(wbcMaleCandidates,seed+3,used) || 'No Clinic';
         }
       }
-      if(clinic.anc) shift.ancDoc=pickANCDoctor(day,available,used,weekIdx+dayIndex+(period==='PM'?1:0)) || 'No Clinic';
-      if(clinic.ncd) shift.ncdDoc=chooseRotating(available,seed+4,used) || 'No Clinic';
+      if(clinic.wbc && !rotasticWeeklyClinicEnabled('wbc')) shift.wbcDoc='No Clinic';
+      if(clinic.anc) shift.ancDoc=rotasticWeeklyClinicEnabled('anc') ? (pickANCDoctor(day,available,used,weekIdx+dayIndex+(period==='PM'?1:0)) || 'No Clinic') : 'No Clinic';
+      if(clinic.ncd) shift.ncdDoc=rotasticWeeklyClinicEnabled('ncd') ? (chooseRotating(available,seed+4,used) || 'No Clinic') : 'No Clinic';
 
       // Signed-rota Priority pattern: Room 27 is the female-side Priority slot
       // and Room 14 is the male-side Priority slot. Keep Priority independent
       // from the male side-rotation preference used for ordinary rooms.
       const sideCandidates = available.filter(function(n){ return !used.has(n) && n !== 'Dr Abdulgafoor K.'; });
       const femaleSidePriority = chooseRotating(
-        sideCandidates.filter(function(n){ return DOCTOR_GENDER[canonicalRotaName(n)] === 'female'; }),
+        sideCandidates.filter(function(n){ return rotasticIsFemalePhysician(n); }),
         seed+5, used
       );
       if(femaleSidePriority) assignIfFreeRoom(shift,27,femaleSidePriority,' P');
       const maleSidePriority = chooseRotating(
-        sideCandidates.filter(function(n){ return DOCTOR_GENDER[canonicalRotaName(n)] !== 'female'; }),
+        sideCandidates.filter(function(n){ return !rotasticIsFemalePhysician(n); }),
         seed+6, used
       );
       if(maleSidePriority) assignIfFreeRoom(shift,14,maleSidePriority,' P');
@@ -15639,6 +15645,10 @@ function applyAutomaticRotaPopulation() {
       });
     }
 
+    function rotasticIsFemaleTwilightDoctor(name) {
+      return rotasticIsFemalePhysician(name);
+    }
+
     function uniquePlannedAvailableForTwilight(list, scheduleDay) {
       const seen={};
       return (list||[]).map(canonicalRotaName).filter(function(n){
@@ -15649,9 +15659,9 @@ function applyAutomaticRotaPopulation() {
     }
 
     const amPlanned=uniquePlannedAvailableForTwilight(amGroupNo===1?rules.group1:rules.group2,day)
-      .filter(function(n){return n!=='Dr Mohamed M.';});
+      .filter(function(n){return n!=='Dr Mohamed M.' && !rotasticIsFemaleTwilightDoctor(n);});
     const pmPlanned=uniquePlannedAvailableForTwilight(pmGroupNo===1?rules.group1:rules.group2,day)
-      .filter(function(n){return n!=='Dr Mohamed M.';});
+      .filter(function(n){return n!=='Dr Mohamed M.' && !rotasticIsFemaleTwilightDoctor(n);});
 
     // Signed rotas show Twilight can overlap Emergency, Code Blue and other duties.
     // Therefore the active shift cohort itself is the Twilight candidate pool.
@@ -15713,7 +15723,7 @@ function applyAutomaticRotaPopulation() {
       }
     }
 
-    picks.slice(0,2).forEach(function(item){
+    picks.slice(0,2).filter(function(item){return item && !rotasticIsFemaleTwilightDoctor(item.doc);}).forEach(function(item){
       const shift=item.period==='AM'?day.am:day.pm;
       if(!shift.timed1Doc) shift.timed1Doc=item.doc;
       else shift.timed2Doc=item.doc;
@@ -16385,6 +16395,118 @@ function getShiftDisplayedDutyCount(day, period) {
   return cohort.length + extras.length;
 }
 
+function rotasticRemoveTwilightFromWBC() {
+  (currentSchedule || []).forEach(function(day) {
+    const twilight = new Set();
+    ['am','pm'].forEach(function(period) {
+      const sh = day && day[period];
+      if (!sh) return;
+      [sh.timed1Doc, sh.timed2Doc].forEach(function(name) {
+        if (name) twilight.add(canonicalRotaName(name));
+      });
+    });
+    ['am','pm'].forEach(function(period) {
+      const sh = day && day[period];
+      if (sh && sh.wbcDoc && twilight.has(canonicalRotaName(sh.wbcDoc))) sh.wbcDoc = 'No Clinic';
+    });
+  });
+}
+
+function rotasticDoctorKey(v) {
+  if (!v || !/^Dr\.?\s+/i.test(String(v))) return '';
+  return canonicalRotaName(String(v).replace(/\s*\([^)]*\)\s*$/,''));
+}
+function rotasticNormalFields() {
+  return ['timed1Doc','timed2Doc','wbcDoc','ancDoc','ncdDoc','wicDoc','hearingDoc','htDoc','isolationDoc','isoDoc','smokingDoc','iucdDoc','sdiDoc'];
+}
+function rotasticClearNormalDoctor(sh, doctorKey, keepTwilight) {
+  if (!sh || !doctorKey) return;
+  rotasticNormalFields().forEach(function(field) {
+    if (keepTwilight && (field==='timed1Doc' || field==='timed2Doc')) return;
+    if (rotasticDoctorKey(sh[field])===doctorKey) sh[field] = field==='wbcDoc' ? 'No Clinic' : '';
+  });
+  if (sh.rooms && typeof sh.rooms==='object') Object.keys(sh.rooms).forEach(function(room) {
+    if (rotasticDoctorKey(sh.rooms[room])===doctorKey) sh.rooms[room]='-';
+  });
+  if (Array.isArray(sh.noRoomDocs)) sh.noRoomDocs=sh.noRoomDocs.filter(function(v){return rotasticDoctorKey(v)!==doctorKey;});
+}
+function rotasticDoctorKey(v) {
+  if (!v || !/^Dr\.?\s+/i.test(String(v))) return '';
+  return canonicalRotaName(String(v).replace(/\s*\([^)]*\)\s*$/,''));
+}
+function rotasticNormalFields() {
+  return ['timed1Doc','timed2Doc','wbcDoc','ancDoc','ncdDoc','wicDoc','hearingDoc','htDoc','isolationDoc','isoDoc','smokingDoc','iucdDoc','sdiDoc'];
+}
+function rotasticClearNormalDoctor(sh, doctorKey, keepTwilight) {
+  if (!sh || !doctorKey) return;
+  rotasticNormalFields().forEach(function(field) {
+    if (keepTwilight && (field==='timed1Doc' || field==='timed2Doc')) return;
+    if (rotasticDoctorKey(sh[field])===doctorKey) sh[field] = field==='wbcDoc' ? 'No Clinic' : '';
+  });
+  if (sh.rooms && typeof sh.rooms==='object') Object.keys(sh.rooms).forEach(function(room) {
+    if (rotasticDoctorKey(sh.rooms[room])===doctorKey) sh.rooms[room]='-';
+  });
+  if (Array.isArray(sh.noRoomDocs)) sh.noRoomDocs=sh.noRoomDocs.filter(function(v){return rotasticDoctorKey(v)!==doctorKey;});
+}
+function rotasticEnforceExclusiveShiftAssignments() {
+  (currentSchedule || []).forEach(function(day) {
+    const twilight = new Set();
+    ['am','pm'].forEach(function(period) {
+      const sh=day&&day[period]; if(!sh)return;
+      ['timed1Doc','timed2Doc'].forEach(function(field){const k=rotasticDoctorKey(sh[field]);if(k)twilight.add(k);});
+    });
+    twilight.forEach(function(k){
+      ['am','pm'].forEach(function(period){rotasticClearNormalDoctor(day&&day[period],k,true);});
+    });
+    const seen = new Set(twilight);
+    ['am','pm'].forEach(function(period) {
+      const sh=day&&day[period]; if(!sh)return;
+      rotasticNormalFields().slice(2).forEach(function(field) {
+        const k=rotasticDoctorKey(sh[field]); if(!k)return;
+        if(seen.has(k)) sh[field]=field==='wbcDoc'?'No Clinic':''; else seen.add(k);
+      });
+      if(sh.rooms&&typeof sh.rooms==='object') Object.keys(sh.rooms).forEach(function(room){
+        const k=rotasticDoctorKey(sh.rooms[room]);if(!k)return;
+        if(seen.has(k))sh.rooms[room]='-';else seen.add(k);
+      });
+      if(Array.isArray(sh.noRoomDocs)) sh.noRoomDocs=sh.noRoomDocs.filter(function(v){const k=rotasticDoctorKey(v);if(!k||seen.has(k))return false;seen.add(k);return true;});
+    });
+  });
+}
+function rotasticAssignAllAvailablePhysicians() {
+  const fahima=/^Dr\.?\s+Fahima\b/i;
+  function existing(day){
+    const out=new Set();
+    ['am','pm'].forEach(function(period){const sh=day&&day[period];if(!sh)return;rotasticNormalFields().forEach(function(f){const k=rotasticDoctorKey(sh[f]);if(k)out.add(k);});if(sh.rooms)Object.values(sh.rooms).forEach(function(v){const k=rotasticDoctorKey(v);if(k)out.add(k);});if(Array.isArray(sh.noRoomDocs))sh.noRoomDocs.forEach(function(v){const k=rotasticDoctorKey(v);if(k)out.add(k);});});
+    return out;
+  }
+  (currentSchedule||[]).forEach(function(day){
+    const byPeriod={am:[],pm:[]};
+    ['am','pm'].forEach(function(period){
+      const list=typeof getAvailableDoctorsForShift==='function'?getAvailableDoctorsForShift(day,period):(typeof getAvailableDoctors==='function'?getAvailableDoctors(day,period):[]);
+      byPeriod[period]=(list||[]).filter(function(doc){return doc&&!fahima.test(doc)&&!doctorIsOnLeaveForDay(doc,day);});
+    });
+    const used=existing(day);
+    const all=[];
+    byPeriod.am.concat(byPeriod.pm).forEach(function(doc){const k=canonicalRotaName(doc);if(!all.some(function(x){return canonicalRotaName(x)===k;}))all.push(doc);});
+    all.sort(function(a,b){const aa=/^Dr\.?\s+Abdulgafoor\b/i.test(a)?-1:0;const bb=/^Dr\.?\s+Abdulgafoor\b/i.test(b)?-1:0;return aa-bb;});
+    all.forEach(function(doc){
+      const k=canonicalRotaName(doc);if(used.has(k))return;
+      const eligible=[];if(byPeriod.am.some(function(x){return canonicalRotaName(x)===k;}))eligible.push('am');if(byPeriod.pm.some(function(x){return canonicalRotaName(x)===k;}))eligible.push('pm');
+      for(const period of eligible){
+        const sh=day&&day[period];if(!sh)continue;
+        let rooms;
+        if(rotasticIsFemalePhysician(doc)) rooms=['21','22','24','25','26','27','39'];
+        else if(/^Dr\.?\s+Abdulgafoor\b/i.test(doc)) rooms=['39','21','22','24','25','26','27','14','13','12','10','9'];
+        else rooms=['21','22','24','25','26','27','14','13','12','10','9','39'];
+        for(const room of rooms){if(assignIfFreeRoom(sh,room,doc,'')){used.add(k);return;}}
+      }
+      const period=eligible[0];const sh=period&&day&&day[period];
+      if(sh){if(!sh.noRoomDocs)sh.noRoomDocs=[];if(!sh.noRoomDocs.some(function(x){return canonicalRotaName(x)===k;})){sh.noRoomDocs.push(doc);used.add(k);}}
+    });
+  });
+}
+
 function enforceFinalTwilightAssignments() {
   // Single authoritative Twilight calculation based on the historical signed rotas.
   if (!Array.isArray(currentSchedule) || !currentSchedule.length) return;
@@ -16431,8 +16553,8 @@ function enforceFinalTwilightAssignments() {
     const pmGroupNo = getGroupForPeriod(dayIndex, 'PM', selected);
     const amBlocked = twilightBlockedDoctors(day.am, day.cbAM);
     const pmBlocked = twilightBlockedDoctors(day.pm, day.cbPM);
-    const amCandidates = plannedCandidates(amGroupNo, day).filter(function(doctor){ return !amBlocked.has(canonicalRotaName(doctor)) && !dutyExempt(doctor, 'twilight', day); });
-    const pmCandidates = plannedCandidates(pmGroupNo, day).filter(function(doctor){ return !pmBlocked.has(canonicalRotaName(doctor)) && !dutyExempt(doctor, 'twilight', day); });
+    const amCandidates = plannedCandidates(amGroupNo, day).filter(function(doctor){ return !rotasticIsFemaleTwilightDoctor(doctor) && !amBlocked.has(canonicalRotaName(doctor)) && !dutyExempt(doctor, 'twilight', day); });
+    const pmCandidates = plannedCandidates(pmGroupNo, day).filter(function(doctor){ return !rotasticIsFemaleTwilightDoctor(doctor) && !pmBlocked.has(canonicalRotaName(doctor)) && !dutyExempt(doctor, 'twilight', day); });
 
     // The signed "Notices" counts include the active cohort plus legitimate
     // non-group doctors actually rostered in that shift (for example Moursi).
@@ -16567,6 +16689,10 @@ function generateDutySchedule() {
   applyStoredSmartRuleActions();
   enforceFinalTwilightAssignments();
   rotasticApplyPersistentScheduleAmendments();
+  enforceFinalTwilightAssignments();
+  rotasticEnforceExclusiveShiftAssignments();
+  rotasticAssignAllAvailablePhysicians();
+  rotasticEnforceExclusiveShiftAssignments();
   populateMoursiShiftDayOptions();
   renderScheduleView();
   renderTodayBriefing();
@@ -26172,5 +26298,66 @@ body.rotastic-rota-view-active .rotastic-room-self-new{border-color:rgba(34,211,
 .live-rota-meta-row .rotastic-live-mini{display:inline-flex!important;align-items:center!important;gap:4px!important;visibility:visible!important;opacity:1!important;justify-self:start!important}
 @media(max-width:640px){.live-rota-meta-row>div:first-child,.live-rota-meta-row .rotastic-live-mini,.live-drive-slot,#weatherBadge,.live-drive-slot #driveTimeBtn{min-height:20px!important;height:20px!important;padding-top:0!important;padding-bottom:0!important}#driveTimeBtnText,#weatherTemp,.rotastic-live-mini-label{font-size:10px!important}}
 </style>
+
+<style id="rotastic-planner-modern-v1">
+#rotaPlanner .rotastic-planner-toolbar,#rotaPlannerView .rotastic-planner-toolbar,[data-rota-planner] .rotastic-planner-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+#rotaPlanner .rotastic-planner-group,#rotaPlannerView .rotastic-planner-group,[data-rota-planner] .rotastic-planner-group{min-width:132px}
+#rotaPlanner table,#rotaPlannerView table,[data-rota-planner] table{border-collapse:separate;border-spacing:0;min-width:max-content}
+#rotaPlanner .planner-scroll,#rotaPlannerView .planner-scroll,[data-rota-planner] .planner-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#rotaPlanner table th:first-child,#rotaPlanner table td:first-child,#rotaPlannerView table th:first-child,#rotaPlannerView table td:first-child,[data-rota-planner] table th:first-child,[data-rota-planner] table td:first-child{position:sticky;left:0;z-index:3;min-width:150px;max-width:190px;backdrop-filter:blur(14px)}
+#rotaPlanner table thead th,#rotaPlannerView table thead th,[data-rota-planner] table thead th{position:sticky;top:0;z-index:2;white-space:nowrap}
+#rotaPlanner table thead th:first-child,#rotaPlannerView table thead th:first-child,[data-rota-planner] table thead th:first-child{z-index:4}
+#rotaPlanner table td:not(:first-child),#rotaPlanner table th:not(:first-child),#rotaPlannerView table td:not(:first-child),#rotaPlannerView table th:not(:first-child),[data-rota-planner] table td:not(:first-child),[data-rota-planner] table th:not(:first-child){min-width:74px;text-align:center}
+#rotaPlanner table tbody td,#rotaPlannerView table tbody td,[data-rota-planner] table tbody td{height:54px}
+#rotaPlanner table tbody td:not(:first-child)>*,#rotaPlannerView table tbody td:not(:first-child)>*,[data-rota-planner] table tbody td:not(:first-child)>*{border-radius:10px}
+</style>
+<script id="rotastic-planner-modern-v1-js">
+(function(){
+  function txt(n){return String(n&&n.textContent||'').replace(/\s+/g,' ').trim();}
+  function plannerRoot(){
+    var direct=document.querySelector('#rotaPlanner,#rotaPlannerView,[data-rota-planner]');
+    if(direct)return direct;
+    var h=Array.from(document.querySelectorAll('h1,h2,h3,h4')).find(function(x){return /Rota Planner/i.test(txt(x));});
+    return h&&(h.closest('.clean-card,.tab-content,.tab-pane,.view,.section')||h.parentElement);
+  }
+  function inferGroup(name){
+    try{
+      if(typeof getDoctorGroup==='function')return String(getDoctorGroup(name)||'').replace(/[^12]/g,'');
+      if(typeof getPhysicianGroup==='function')return String(getPhysicianGroup(name)||'').replace(/[^12]/g,'');
+    }catch(e){}
+    return '';
+  }
+  function enhance(){
+    var root=plannerRoot(); if(!root)return;
+    var table=root.querySelector('table');
+    if(table&&!table.parentElement.classList.contains('planner-scroll')){
+      var wrap=document.createElement('div');wrap.className='planner-scroll';table.parentNode.insertBefore(wrap,table);wrap.appendChild(table);
+    }
+    if(!root.querySelector('.rotastic-planner-toolbar')){
+      var toolbar=document.createElement('div');toolbar.className='rotastic-planner-toolbar';
+      var label=document.createElement('label');label.textContent='Display group ';
+      var sel=document.createElement('select');sel.className='rotastic-planner-group';sel.setAttribute('aria-label','Rota Planner group');
+      sel.innerHTML='<option value="1">Group 1</option><option value="2">Group 2</option>';label.appendChild(sel);toolbar.appendChild(label);
+      var heading=Array.from(root.querySelectorAll('h1,h2,h3,h4')).find(function(x){return /Rota Planner/i.test(txt(x));});
+      if(heading)heading.insertAdjacentElement('afterend',toolbar);else root.insertBefore(toolbar,root.firstChild);
+      sel.addEventListener('change',function(){filter(root,sel.value);});filter(root,sel.value);
+    }
+  }
+  function filter(root,wanted){
+    var t=root.querySelector('table');if(!t)return;
+    Array.from(t.querySelectorAll('tbody tr')).forEach(function(row){var g=inferGroup(txt(row.cells&&row.cells[0]));if(g)row.style.display=(g===wanted?'':'none');});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
+  document.addEventListener('click',function(e){if(e.target&&/Rota Planner/i.test(txt(e.target)))setTimeout(enhance,80);},true);
+  new MutationObserver(function(){setTimeout(enhance,20);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<style id="rotastic-rota-matrix-v5">
+.rotastic-rota-matrix-shell{margin:0 0 16px}.rrm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.rrm-toolbar-left,.rrm-toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rrm-toolbar label{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}.rrm-toolbar select,.rrm-btn{background:#0b1220;color:#e2e8f0;border:1px solid rgba(100,116,139,.5);border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800}.rrm-btn{cursor:pointer}.rrm-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid rgba(148,163,184,.13);border-radius:16px;background:rgba(2,6,23,.22)}.rrm-table{border-collapse:separate;border-spacing:0;min-width:max-content;width:100%;font-size:11px}.rrm-table th,.rrm-table td{min-width:94px;height:48px;padding:5px 7px;text-align:center;border-right:1px solid rgba(148,163,184,.10);border-bottom:1px solid rgba(148,163,184,.10);white-space:nowrap}.rrm-table thead th{position:sticky;top:0;z-index:4;background:#111a2b;color:#e2e8f0}.rrm-table .rrm-name{position:sticky;left:0;z-index:3;min-width:158px;max-width:190px;text-align:left;background:#101827;font-weight:900;box-shadow:8px 0 16px rgba(0,0,0,.16)}.rrm-table thead .rrm-name{z-index:6}.rrm-table tbody tr:nth-child(even) td:not(.rrm-name){background:rgba(255,255,255,.018)}.rrm-day{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}.rrm-date{display:block;font-size:14px;font-weight:900;margin-top:2px}.rrm-pill{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;padding:5px 7px;border-radius:9px;background:rgba(20,184,166,.11);border:1px solid rgba(45,212,191,.18);color:#ccfbf1;font-weight:800}.rrm-empty{opacity:.25}.rrm-today{box-shadow:inset 0 2px 0 #2dd4bf,inset 0 -2px 0 rgba(45,212,191,.45)}.rrm-weekend{background:rgba(148,163,184,.035)}.rrm-note{font-size:10px;color:#64748b}.rrm-no-rota{padding:18px;color:#94a3b8;text-align:center}.rotastic-hide-week-select{display:none!important}@media(max-width:700px){.rrm-table th,.rrm-table td{min-width:82px;height:45px}.rrm-table .rrm-name{min-width:132px;max-width:150px}}
+</style>
+<script id="rotastic-rota-matrix-v5-js">
+(function(){var busy=false,chosen='1';function same(a,b){try{return typeof doctorMatches==='function'?doctorMatches(a,b):String(a||'').toLowerCase()===String(b||'').toLowerCase()}catch(e){return false}}function rules(){try{return typeof getAutoRotaRules==='function'?getAutoRotaRules():null}catch(e){return null}}function days(){return Array.isArray(window.currentSchedule)?window.currentSchedule:[]}function labelKey(path){var p=path.join('.'),per=/^am\b/i.test(p)?'AM':(/^pm\b/i.test(p)?'PM':''),room=p.match(/rooms\.(\d+)/i);if(room)return(per?per+' ':'')+'R'+room[1];if(/cbAM/i.test(p))return'AM CB';if(/cbPM/i.test(p))return'PM CB';if(/twilight/i.test(p))return'Twilight';var last=String(path[path.length-1]||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ');return((per?per+' ':'')+last).trim().toUpperCase()}function assignments(day,doctor){var out=[];if(!day)return out;try{if(Array.isArray(day.leaves)&&day.leaves.some(function(x){return same(typeof x==='string'?x:(x&&x.name),doctor)}))out.push('AL')}catch(e){}function walk(v,path){if(v==null)return;if(typeof v==='string'){if(same(v,doctor))out.push(labelKey(path));return}if(Array.isArray(v)){v.forEach(function(x,i){walk(x,path.concat(String(i))) });return}if(typeof v==='object'){Object.keys(v).forEach(function(k){if(k!=='leaves')walk(v[k],path.concat(k))})}}['am','pm','cbAM','cbPM','twilight','twilightDoctors'].forEach(function(k){if(day[k]!=null)walk(day[k],[k])});return Array.from(new Set(out.filter(Boolean)))}function dateObj(day,i){var raw=day&&(day.isoDate||day.date);if(raw){var d=new Date(String(raw).slice(0,10)+'T12:00:00');if(!isNaN(d))return d}var d2=new Date();d2.setDate(d2.getDate()+i);return d2}function hideWeek(){var s=document.getElementById('plannerWeekSelect');if(s&&s.parentElement)s.parentElement.classList.add('rotastic-hide-week-select')}function root(){var cal=document.getElementById('weeklyLeaveCalendar');return cal&&(cal.closest('.clean-card')||cal.parentElement)}function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}function build(){if(busy)return;busy=true;try{hideWeek();var r=root();if(!r)return;var old=r.querySelector('.rotastic-rota-matrix-shell');if(old)old.remove();var ds=days(),rr=rules(),members=rr?(chosen==='1'?rr.group1:rr.group2):[],shell=document.createElement('div');shell.className='rotastic-rota-matrix-shell';var bar=document.createElement('div');bar.className='rrm-toolbar';bar.innerHTML='<div class="rrm-toolbar-left"><label>Display group</label><select aria-label="Rota Planner group"><option value="1">Group 1</option><option value="2">Group 2</option></select><span class="rrm-note">Scroll right for more dates</span></div>';shell.appendChild(bar);var sel=bar.querySelector('select');sel.value=chosen;sel.onchange=function(){chosen=this.value;build()};var wrap=document.createElement('div');wrap.className='rrm-wrap';if(!ds.length||!members.length){wrap.innerHTML='<div class="rrm-no-rota">'+(!ds.length?'No released/generated rota is currently available.':'No physicians found for this group.')+'</div>'}else{var h='<table class="rrm-table"><thead><tr><th class="rrm-name">Physician</th>',today=new Date().toDateString();ds.forEach(function(day,i){var d=dateObj(day,i),c=(d.toDateString()===today?' rrm-today':'')+([5,6].indexOf(d.getDay())>=0?' rrm-weekend':'');h+='<th class="'+c+'"><span class="rrm-day">'+d.toLocaleDateString(undefined,{weekday:'short'})+'</span><span class="rrm-date">'+d.getDate()+'</span></th>'});h+='</tr></thead><tbody>';members.forEach(function(name){h+='<tr><td class="rrm-name">'+esc(name)+'</td>';ds.forEach(function(day,i){var a=assignments(day,name),d=dateObj(day,i),c=(d.toDateString()===today?' rrm-today':'')+([5,6].indexOf(d.getDay())>=0?' rrm-weekend':'');h+='<td class="'+c+(a.length?'':' rrm-empty')+'">'+(a.length?'<span class="rrm-pill" title="'+esc(a.join(' · '))+'">'+esc(a.join(' · '))+'</span>':'—')+'</td>'});h+='</tr>'});h+='</tbody></table>';wrap.innerHTML=h}shell.appendChild(wrap);var cal=document.getElementById('weeklyLeaveCalendar');if(cal&&cal.parentElement)cal.parentElement.insertBefore(shell,cal);else r.appendChild(shell);bar.querySelector('[data-x="png"]').onclick=function(){exportMatrix(shell,'png')};bar.querySelector('[data-x="pdf"]').onclick=function(){exportMatrix(shell,'pdf')}}finally{busy=false}}async function exportMatrix(shell,type){var target=shell.querySelector('.rrm-wrap');if(!target||typeof html2canvas!=='function')return;var group='Group '+chosen,clone=document.createElement('div');clone.style.cssText='position:fixed;left:-20000px;top:0;width:1500px;padding:42px;background:#fff;color:#172033;font-family:Arial,sans-serif;z-index:-1';clone.innerHTML='<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:24px"><div><div style="font-size:12px;font-weight:900;letter-spacing:.18em;color:#14b8a6">ROTASTIC</div><div style="font-size:30px;font-weight:900;margin-top:4px">Physician Rota Planner</div><div style="font-size:13px;color:#64748b;margin-top:5px">Abu Nakhla Health Centre · '+group+'</div></div><div style="font-size:12px;color:#64748b">'+new Date().toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'})+'</div></div>';var c=target.cloneNode(true);c.style.overflow='visible';clone.appendChild(c);document.body.appendChild(clone);Array.from(clone.querySelectorAll('table,th,td')).forEach(function(e){e.style.color='#172033';e.style.background='#fff';e.style.borderColor='#e5e7eb'});Array.from(clone.querySelectorAll('.rrm-name')).forEach(function(e){e.style.position='static';e.style.background='#f8fafc'});Array.from(clone.querySelectorAll('.rrm-pill')).forEach(function(e){e.style.background='#e6fffb';e.style.color='#115e59';e.style.border='1px solid #99f6e4'});try{var canvas=await html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true});if(type==='png'){var a=document.createElement('a');a.download='ROTASTIC-'+group.replace(' ','-')+'-Rota.png';a.href=canvas.toDataURL('image/png');a.click()}else if(window.jspdf&&window.jspdf.jsPDF){var pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'}),img=canvas.toDataURL('image/jpeg',.95),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),ratio=Math.min((pw-36)/canvas.width,(ph-36)/canvas.height);pdf.addImage(img,'JPEG',18,18,canvas.width*ratio,canvas.height*ratio);pdf.save('ROTASTIC-'+group.replace(' ','-')+'-Rota.pdf')}}finally{clone.remove()}}function go(){build();setTimeout(build,700);setTimeout(build,1800)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();document.addEventListener('click',function(){setTimeout(build,180)},true);window.addEventListener('rotastic-rota-released',function(){setTimeout(build,100)})})();
+</script>
+<script src="./rotastic-communications.js?v=8" defer></script>
 </body>
 </html>
